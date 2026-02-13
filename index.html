@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pH & The Environment - Noah Viray</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #001f3f, #0074D9);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+.section {
+    padding: 2rem;
+    margin: 1rem auto;
+    max-width: 800px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+}
+
+.slider-container {
+    margin: 2rem 0;
+}
+
+input[type=range] {
+    width: 80%;
+}
+
+.ph-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.scale-bar {
+    height: 30px;
+    width: 80%;
+    margin: 1rem auto;
+    border-radius: 10px;
+    background: linear-gradient(to right,
+        red, orange, yellow, green, blue, indigo, violet);
+}
+
+.info-box {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #2ECC40;
+    color: black;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #01FF70;
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 pH & The Environment</h1>
+    <p>Created by <strong>Noah Viray</strong></p>
+    <p>Section: <strong>STEM12 N</strong></p>
+</header>
+
+<div class="section">
+    <h2>Interactive pH Scale</h2>
+    <div class="slider-container">
+        <input type="range" min="0" max="14" step="0.1" value="7" id="phSlider">
+        <div class="ph-value" id="phValue">pH 7.0</div>
+        <div class="scale-bar"></div>
+        <div class="info-box" id="phInfo"></div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>🌊 Ocean Acidification Simulator</h2>
+    <p>Click to simulate rising CO₂ levels affecting ocean pH.</p>
+    <button onclick="increaseCO2()">Increase CO₂</button>
+    <div class="info-box" id="oceanInfo">Current Ocean pH: 8.1 (Healthy)</div>
+</div>
+
+<div class="section">
+    <h2>🌱 Soil pH & Plants</h2>
+    <p id="soilInfo">
+        Most plants grow best in slightly acidic soil (pH 6–7).
+    </p>
+</div>
+
+<footer>
+    <p>Environmental Science Project</p>
+    <p>Submitted by Noah Viray | STEM12 N</p>
+</footer>
+
+<script>
+const slider = document.getElementById("phSlider");
+const phValue = document.getElementById("phValue");
+const phInfo = document.getElementById("phInfo");
+
+slider.oninput = function() {
+    const value = parseFloat(this.value).toFixed(1);
+    phValue.innerHTML = "pH " + value;
+
+    if (value < 7) {
+        phInfo.innerHTML = "Acidic environment. Can harm aquatic life if too low.";
+        document.body.style.background = "linear-gradient(to bottom, #8B0000, #FF4136)";
+    } else if (value == 7) {
+        phInfo.innerHTML = "Neutral pH. Pure water level.";
+        document.body.style.background = "linear-gradient(to bottom, #001f3f, #0074D9)";
+    } else {
+        phInfo.innerHTML = "Alkaline environment. Some ecosystems depend on this balance.";
+        document.body.style.background = "linear-gradient(to bottom, #2ECC40, #3D9970)";
+    }
+
+    updateSoilInfo(value);
+};
+
+let oceanPH = 8.1;
+
+function increaseCO2() {
+    oceanPH -= 0.1;
+    let status = "";
+
+    if (oceanPH > 8.0) {
+        status = "Healthy";
+    } else if (oceanPH > 7.8) {
+        status = "Warning: Coral stress increasing";
+    } else {
+        status = "Danger: Coral bleaching likely";
+    }
+
+    document.getElementById("oceanInfo").innerHTML =
+        "Current Ocean pH: " + oceanPH.toFixed(1) + " (" + status + ")";
+}
+
+function updateSoilInfo(value) {
+    const soilInfo = document.getElementById("soilInfo");
+
+    if (value < 5.5) {
+        soilInfo.innerHTML = "Highly acidic soil: Many plants struggle to grow.";
+    } else if (value <= 7) {
+        soilInfo.innerHTML = "Optimal soil range for most crops and forests.";
+    } else {
+        soilInfo.innerHTML = "Alkaline soil: Nutrient absorption may decrease.";
+    }
+}
+</script>
+
+</body>
+</html>
